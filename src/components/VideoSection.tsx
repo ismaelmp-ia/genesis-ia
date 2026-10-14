@@ -32,7 +32,7 @@ const VideoSection = () => (
       >
         <iframe
           className="w-full aspect-[9/16] bg-black"
-          src="https://www.youtube.com/embed/hgtcjFovXlQ"
+          src="https://www.youtube.com/embed/Id-vf8S_lDc"
           title="Génesis en acción"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
