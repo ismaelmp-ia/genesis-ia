@@ -29,7 +29,7 @@ const Trabajos = () => (
     <div className="mt-14 md:mt-24 grid lg:grid-cols-12 gap-x-8 gap-y-16 items-start">
       <Reveal className="lg:col-span-8">
         <Pieza src="/video/casa.mp4" poster="/video/casa.jpg" titulo="Recorrido 3D de una casa" formato="aspect-video" />
-        <h3 className="titular text-3xl md:text-4xl mt-6">Una casa que aún no existe</h3>
+        <h3 className="titular text-3xl md:text-4xl mt-6">Render 3D: una casa que aún no existe</h3>
         <p className="mt-3 text-white/70 leading-relaxed max-w-lg">
           De un plano en papel a un recorrido en vídeo por cada habitación. Para enseñar una propiedad antes de construirla.
         </p>
@@ -38,7 +38,7 @@ const Trabajos = () => (
         <Pieza src="/video/listapro.mp4" poster="/video/listapro.jpg" titulo="Reel creado con ListaPro" formato="aspect-[9/16] max-w-[360px]" />
         <h3 className="titular text-3xl md:text-4xl mt-6">ListaPro</h3>
         <p className="mt-3 text-white/70 leading-relaxed max-w-sm">
-          Nuestra herramienta para agentes inmobiliarios: subes las fotos de un piso y salen el anuncio, la ficha y este reel.
+          Nuestra herramienta para agentes inmobiliarios: este reel salió de los datos y las fotos de un piso.
         </p>
       </Reveal>
     </div>
