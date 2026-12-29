@@ -24,8 +24,8 @@ const CtaSection = () => (
         viewport={{ once: true }}
         className="glass-card rounded-2xl p-12 md:p-16 text-center"
         style={{
-          border: "1px solid rgba(37, 99, 235, 0.3)",
-          boxShadow: "0 0 60px rgba(37, 99, 235, 0.15)",
+          border: "1px solid rgba(226, 179, 60, 0.3)",
+          boxShadow: "0 0 60px rgba(226, 179, 60, 0.15)",
         }}
       >
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
@@ -39,7 +39,7 @@ const CtaSection = () => (
         <Button
           size="lg"
           onClick={abrirChat}
-          className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-wide text-sm px-10 rounded-md gap-2 hover:shadow-[0_0_30px_rgba(37,99,235,0.4)] transition-all"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-wide text-sm px-10 rounded-md gap-2 hover:shadow-[0_0_30px_rgba(226,179,60,0.4)] transition-all"
         >
           <MessageCircle className="w-4 h-4" />
           Hablar ahora

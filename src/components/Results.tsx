@@ -16,7 +16,7 @@ const Results = () => (
         viewport={{ once: true }}
         className="text-3xl md:text-4xl font-bold text-center mb-16"
       >
-        <span className="gradient-text">Resultados reales</span>
+        Resultados reales
       </motion.h2>
       <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
         {stats.map((s, i) => (
@@ -28,10 +28,10 @@ const Results = () => (
             transition={{ delay: i * 0.15 }}
             className="glass-card glass-card-hover rounded-xl p-10 text-center transition-all duration-300 relative"
           >
-            <s.icon className="w-8 h-8 mx-auto mb-4" style={{ color: "#2563eb" }} />
+            <s.icon className="w-8 h-8 mx-auto mb-4" style={{ color: "#E2B33C" }} />
             <div className="text-5xl md:text-6xl font-[900] gradient-text mb-1">{s.value}</div>
-            <div className="text-lg font-semibold mb-1" style={{ color: "#f8fafc" }}>{s.unit}</div>
-            <p style={{ color: "#94a3b8" }}>{s.label}</p>
+            <div className="text-lg font-semibold mb-1" style={{ color: "#F5F5F5" }}>{s.unit}</div>
+            <p style={{ color: "#A3A3A3" }}>{s.label}</p>
           </motion.div>
         ))}
       </div>

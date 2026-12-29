@@ -29,7 +29,7 @@ const Testimonials = () => (
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         className="text-3xl md:text-4xl font-bold text-center mb-16"
-        style={{ color: "#f8fafc" }}
+        style={{ color: "#F5F5F5" }}
       >
         Lo que dicen quienes{" "}
         <span className="gradient-text">ya implementaron</span>
@@ -47,27 +47,27 @@ const Testimonials = () => (
           >
             <p
               className="text-sm leading-relaxed mb-6"
-              style={{ color: "#94a3b8" }}
+              style={{ color: "#A3A3A3" }}
             >
               "{t.quote}"
             </p>
             <div className="flex items-center gap-3">
               <div
                 className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0"
-                style={{ background: "rgba(37, 99, 235, 0.15)", color: "#60a5fa" }}
+                style={{ background: "rgba(226, 179, 60, 0.15)", color: "#E2B33C" }}
               >
                 {t.initials}
               </div>
               <div>
-                <div className="text-sm font-semibold" style={{ color: "#f8fafc" }}>
+                <div className="text-sm font-semibold" style={{ color: "#F5F5F5" }}>
                   {t.name}
                 </div>
-                <div className="text-xs" style={{ color: "#64748b" }}>
+                <div className="text-xs" style={{ color: "#8A8A8A" }}>
                   {t.role}
                 </div>
               </div>
             </div>
-            <div className="mt-3 text-sm" style={{ color: "#f59e0b" }}>★★★★★</div>
+            <div className="mt-3 text-sm" style={{ color: "#E2B33C" }}>★★★★★</div>
           </motion.div>
         ))}
       </div>

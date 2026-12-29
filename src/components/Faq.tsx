@@ -38,7 +38,7 @@ const Faq = () => (
         viewport={{ once: true }}
         className="text-3xl md:text-4xl font-bold text-center mb-16"
       >
-        <span className="gradient-text">Preguntas frecuentes</span>
+        Preguntas frecuentes
       </motion.h2>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -54,11 +54,11 @@ const Faq = () => (
             >
               <AccordionTrigger
                 className="text-left font-medium hover:no-underline py-5"
-                style={{ color: "#f8fafc" }}
+                style={{ color: "#F5F5F5" }}
               >
                 {f.q}
               </AccordionTrigger>
-              <AccordionContent className="pb-5" style={{ color: "#94a3b8" }}>
+              <AccordionContent className="pb-5" style={{ color: "#A3A3A3" }}>
                 {f.a}
               </AccordionContent>
             </AccordionItem>

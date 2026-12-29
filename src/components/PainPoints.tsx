@@ -28,7 +28,7 @@ const PainPoints = () => (
         viewport={{ once: true }}
         className="text-3xl md:text-4xl font-bold text-center mb-16"
       >
-        <span className="gradient-text">¿Te identificas?</span>
+        ¿Te identificas?
       </motion.h2>
       <div className="grid md:grid-cols-3 gap-6">
         {pains.map((p, i) => (
@@ -40,9 +40,9 @@ const PainPoints = () => (
             transition={{ delay: i * 0.15 }}
             className="glass-card glass-card-hover rounded-xl p-8 transition-all duration-300"
           >
-            <p.icon className="w-10 h-10 mb-4" style={{ color: "#2563eb" }} />
-            <h3 className="text-lg font-semibold mb-3" style={{ color: "#f8fafc" }}>{p.title}</h3>
-            <p className="text-sm leading-relaxed" style={{ color: "#94a3b8" }}>{p.desc}</p>
+            <p.icon className="w-10 h-10 mb-4" style={{ color: "#E2B33C" }} />
+            <h3 className="text-lg font-semibold mb-3" style={{ color: "#F5F5F5" }}>{p.title}</h3>
+            <p className="text-sm leading-relaxed" style={{ color: "#A3A3A3" }}>{p.desc}</p>
           </motion.div>
         ))}
       </div>

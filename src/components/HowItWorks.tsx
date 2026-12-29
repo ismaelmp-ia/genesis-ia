@@ -27,14 +27,14 @@ const HowItWorks = () => (
         viewport={{ once: true }}
         className="text-3xl md:text-4xl font-bold text-center mb-20"
       >
-        <span className="gradient-text">Cómo trabajamos</span>
+        Cómo trabajamos
       </motion.h2>
       <div className="relative max-w-3xl mx-auto">
         {/* Dashed connecting line */}
         <div
           className="absolute left-8 md:left-12 top-0 bottom-0 w-px hidden md:block"
           style={{
-            backgroundImage: "repeating-linear-gradient(to bottom, rgba(37,99,235,0.4) 0px, rgba(37,99,235,0.4) 8px, transparent 8px, transparent 16px)",
+            backgroundImage: "repeating-linear-gradient(to bottom, rgba(226,179,60,0.4) 0px, rgba(226,179,60,0.4) 8px, transparent 8px, transparent 16px)",
           }}
         />
 
@@ -52,15 +52,15 @@ const HowItWorks = () => (
                 {/* Large decorative number */}
                 <span
                   className="absolute text-6xl md:text-7xl font-[900] select-none"
-                  style={{ color: "rgba(37, 99, 235, 0.1)" }}
+                  style={{ color: "rgba(226, 179, 60, 0.1)" }}
                 >
                   {s.num}
                 </span>
                 <span className="text-2xl md:text-3xl font-bold gradient-text relative z-10">{s.num}</span>
               </div>
               <div className="pt-2 md:pt-4">
-                <h3 className="text-xl md:text-2xl font-semibold mb-2" style={{ color: "#f8fafc" }}>{s.title}</h3>
-                <p className="leading-relaxed" style={{ color: "#94a3b8" }}>{s.desc}</p>
+                <h3 className="text-xl md:text-2xl font-semibold mb-2" style={{ color: "#F5F5F5" }}>{s.title}</h3>
+                <p className="leading-relaxed" style={{ color: "#A3A3A3" }}>{s.desc}</p>
               </div>
             </motion.div>
           ))}

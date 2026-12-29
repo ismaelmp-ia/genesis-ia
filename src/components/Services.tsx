@@ -33,7 +33,7 @@ const Services = () => (
         viewport={{ once: true }}
         className="text-3xl md:text-4xl font-bold text-center mb-16"
       >
-        <span className="gradient-text">Lo que hacemos</span>
+        Lo que hacemos
       </motion.h2>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {services.map((s, i) => (
@@ -45,9 +45,9 @@ const Services = () => (
             transition={{ delay: i * 0.1 }}
             className="glass-card glass-card-hover rounded-xl p-8 transition-all duration-300"
           >
-            <s.icon className="w-10 h-10 mb-4" style={{ color: "#2563eb" }} />
-            <h3 className="text-lg font-semibold mb-3" style={{ color: "#f8fafc" }}>{s.title}</h3>
-            <p className="text-sm leading-relaxed" style={{ color: "#94a3b8" }}>{s.desc}</p>
+            <s.icon className="w-10 h-10 mb-4" style={{ color: "#E2B33C" }} />
+            <h3 className="text-lg font-semibold mb-3" style={{ color: "#F5F5F5" }}>{s.title}</h3>
+            <p className="text-sm leading-relaxed" style={{ color: "#A3A3A3" }}>{s.desc}</p>
           </motion.div>
         ))}
       </div>

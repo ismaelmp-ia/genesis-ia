@@ -24,11 +24,12 @@ const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? "navbar-blur border-b" : "bg-transparent"
       }`}
-      style={{ borderColor: scrolled ? "rgba(37, 99, 235, 0.15)" : "transparent" }}
+      style={{ borderColor: scrolled ? "rgba(226, 179, 60, 0.15)" : "transparent" }}
     >
       <div className="container mx-auto flex items-center justify-between py-4 px-4">
-        <a href="#">
-          <img src={genesisLogo} alt="Génesis" className="h-10" />
+        <a href="#" className="flex items-center gap-3">
+          <img src={genesisLogo} alt="" className="h-10 w-10" />
+          <span className="font-bold tracking-tight" style={{ color: "#F5F5F5" }}>Génesis IA</span>
         </a>
 
         {/* Desktop links */}
@@ -38,9 +39,9 @@ const Navbar = () => {
               <a
                 href={l.href}
                 className="text-sm font-medium transition-colors"
-                style={{ color: "#94a3b8" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#f8fafc")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#94a3b8")}
+                style={{ color: "#A3A3A3" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#F5F5F5")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#A3A3A3")}
               >
                 {l.label}
               </a>
@@ -63,9 +64,9 @@ const Navbar = () => {
           onClick={() => setOpen(!open)}
           aria-label="Menú"
         >
-          <span className="block w-5 h-0.5" style={{ background: "#94a3b8" }} />
-          <span className="block w-5 h-0.5" style={{ background: "#94a3b8" }} />
-          <span className="block w-5 h-0.5" style={{ background: "#94a3b8" }} />
+          <span className="block w-5 h-0.5" style={{ background: "#A3A3A3" }} />
+          <span className="block w-5 h-0.5" style={{ background: "#A3A3A3" }} />
+          <span className="block w-5 h-0.5" style={{ background: "#A3A3A3" }} />
         </button>
       </div>
 
@@ -74,8 +75,8 @@ const Navbar = () => {
         <div
           className="md:hidden border-t px-6 py-4 flex flex-col gap-1"
           style={{
-            borderColor: "rgba(37, 99, 235, 0.15)",
-            background: "rgba(6, 12, 24, 0.97)",
+            borderColor: "rgba(226, 179, 60, 0.15)",
+            background: "rgba(10, 10, 10, 0.97)",
           }}
         >
           {navLinks.map((l) => (
@@ -85,7 +86,7 @@ const Navbar = () => {
               onClick={() => setOpen(false)}
               className="py-3 text-base font-medium border-b"
               style={{
-                color: "#94a3b8",
+                color: "#A3A3A3",
                 borderColor: "rgba(255,255,255,0.05)",
               }}
             >
