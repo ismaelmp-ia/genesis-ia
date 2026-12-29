@@ -1,5 +1,5 @@
 import genesisLogo from "@/assets/genesis-logo-grande.webp";
-import { abrirChat, CORREO } from "@/lib/contacto";
+import { abrirChat, CORREO, TELEFONO, TELEFONO_ENLACE } from "@/lib/contacto";
 import Reveal from "./Reveal";
 
 const CtaSection = () => (
@@ -15,6 +15,7 @@ const CtaSection = () => (
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
           <button onClick={abrirChat} className="boton boton-oro">Hablar con el agente</button>
+          <a href={`tel:${TELEFONO_ENLACE}`} className="enlace enlace-raya">{TELEFONO}</a>
           <a href={`mailto:${CORREO}`} className="enlace enlace-raya">{CORREO}</a>
         </div>
       </Reveal>

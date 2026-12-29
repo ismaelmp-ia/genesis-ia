@@ -6,7 +6,8 @@ const faqs = [
   ["¿Cuánto tarda en estar listo?", "El agente de voz y el chatbot, en principio, dos semanas desde que arranca el proyecto. El plazo de un render depende de la propiedad y te lo decimos antes de empezar."],
   ["¿Funciona para mi negocio?", "Si recibes consultas por mensaje o por teléfono, lo más probable es que sí. En el diagnóstico lo miramos con tu caso concreto y, si no te conviene, te lo decimos."],
   ["¿Y si el agente no sabe algo?", "Se prepara con la información que tú nos das. Lo que necesita a una persona te lo deja anotado para que respondas tú."],
-  ["¿Cómo se paga?", "El agente de voz y el chatbot tienen una instalación, que se paga en dos mitades, y una cuota mensual de mantenimiento. ListaPro y los render 3D van aparte: pregúntanos. Aceptamos tarjeta, transferencia, Bizum y criptomonedas."],
+  ["¿Cómo se paga?", "El agente de voz y el chatbot tienen una instalación, que se paga en dos mitades, y una cuota mensual de mantenimiento. ListaPro Express será un pago único y ListaPro con IA, una suscripción. El render 3D se presupuesta antes de empezar. Aceptamos tarjeta, transferencia, Bizum y criptomonedas."],
+  ["¿Y si quiero dejarlo?", "La cuota del agente de voz y del chatbot se cancela avisando con un mes de antelación. No hay permanencia. La instalación se devuelve entera si no hemos empezado; una vez empezado el trabajo, la primera mitad no se devuelve. Tienes el detalle de cada servicio en la página de cancelación y reembolsos, al pie de la web."],
 ];
 
 const Faq = () => (

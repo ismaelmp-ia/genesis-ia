@@ -107,6 +107,12 @@
   .papel { background: #F5F5F5; color: #0A0A0A; }
   .papel em { color: #8F6A10; }
   .servicio { @apply grid lg:grid-cols-12 gap-5 lg:gap-8 py-10 md:py-14 items-baseline; border-top: 1px solid #0A0A0A; }
+  .oferta { @apply mt-8 pt-6; border-top: 1px solid rgba(10, 10, 10, 0.2); }
+  .boton-tinta { background: #0A0A0A; color: #F5F5F5; }
+  .boton-tinta:hover { background: #E2B33C; color: #0A0A0A; }
+  .enlace-papel { @apply inline-block py-2 font-semibold underline underline-offset-8 decoration-1; }
+  .enlace-papel:hover { color: #8F6A10; }
+  .papel :where(a, button):focus-visible { outline-color: #0A0A0A; }
   .servicio h3 { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s; }
 
   /* Trabajos */

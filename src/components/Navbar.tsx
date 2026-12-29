@@ -3,7 +3,7 @@ import genesisLogo from "@/assets/genesis-logo.png";
 
 const enlaces = [
   { label: "Una noche", href: "#noche" },
-  { label: "Servicios", href: "#servicios" },
+  { label: "Servicios y precios", href: "#servicios" },
   { label: "Trabajos", href: "#trabajos" },
   { label: "Proceso", href: "#proceso" },
   { label: "Preguntas", href: "#faq" },
