@@ -93,7 +93,7 @@
   .portada-velo { @apply absolute inset-0; background: linear-gradient(to top, #0A0A0A 4%, rgba(10, 10, 10, 0.72) 45%, rgba(10, 10, 10, 0.42) 100%); }
   .reloj { @apply block; font-size: clamp(6.8rem, 25vw, 23rem); line-height: 0.78; letter-spacing: -0.045em; font-variant-numeric: lining-nums tabular-nums; margin-left: -0.03em; }
   .dos-puntos { font-style: normal; color: #E2B33C; animation: latido 2s steps(1) infinite; }
-  .entra { opacity: 0; animation: entra 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .entra { animation: entra 1s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 
   /* La noche */
   .hora-escena { font-family: "Playfair", Georgia, serif; font-variant-numeric: lining-nums; font-size: clamp(6rem, 17vw, 15rem); line-height: 0.85; letter-spacing: -0.04em; color: #E2B33C; }
@@ -126,12 +126,12 @@
 @media (hover: hover) { .servicio:hover h3 { transform: translateX(1.25rem); color: #8F6A10; } }
 @media (max-width: 767px) { .contacto-disco { opacity: 0.22; right: -45%; } }
 
-@keyframes entra { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes entra { from { opacity: 0.01; transform: translateY(36px); } }
 @keyframes latido { 50% { opacity: 0.25; } }
 @keyframes onda { to { transform: scaleY(0.35); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .entra { opacity: 1; animation: none; }
+  .entra { animation: none; }
   .dos-puntos, .onda span { animation: none; }
 }
