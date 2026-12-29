@@ -57,7 +57,7 @@ const servicios: Servicio[] = [
     para: "Si vendes sobre plano o el inmueble está vacío",
     ver: true,
     contacto: "Quiero un render 3D",
-    ofertas: [{ precios: [["1.200 €", "+ IVA por vivienda, pago único"]], pago: "Incluye un vídeo de hasta 60 segundos, su versión vertical y dos rondas de cambios. Se paga la mitad al empezar y la otra mitad al entregarlo." }],
+    ofertas: [{ precios: [["1.200 €", "+ IVA por vivienda, pago único"]], pago: "Incluye un vídeo de hasta 60 segundos, su versión vertical y dos rondas de cambios. Se paga la mitad al empezar y la otra mitad al entregarlo. Si no hemos empezado, te devolvemos todo; una vez empezado, la primera mitad no se devuelve." }],
   },
 ];
 
