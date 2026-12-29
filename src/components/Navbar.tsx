@@ -1,103 +1,62 @@
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import genesisLogo from "@/assets/genesis-logo.png";
 
-const navLinks = [
-  { label: "Servicios",   href: "#servicios" },
-  { label: "Proceso",     href: "#proceso" },
-  { label: "Resultados",  href: "#resultados" },
-  { label: "FAQ",         href: "#faq" },
+const enlaces = [
+  { label: "Una noche", href: "#noche" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Trabajos", href: "#trabajos" },
+  { label: "Proceso", href: "#proceso" },
+  { label: "Preguntas", href: "#faq" },
 ];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? "navbar-blur border-b" : "bg-transparent"
-      }`}
-      style={{ borderColor: scrolled ? "rgba(226, 179, 60, 0.15)" : "transparent" }}
-    >
-      <div className="container mx-auto flex items-center justify-between py-4 px-4">
+    <nav className={`nav ${scrolled || menu ? "nav-solida" : ""}`}>
+      <div className="marco flex items-center justify-between py-4">
         <a href="#" className="flex items-center gap-3">
           <img src={genesisLogo} alt="" className="h-10 w-10" />
-          <span className="font-bold tracking-tight" style={{ color: "#F5F5F5" }}>Génesis IA</span>
+          <span className="titular text-xl">Génesis IA</span>
         </a>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8 list-none">
-          {navLinks.map((l) => (
+        <ul className="hidden lg:flex items-center gap-9">
+          {enlaces.map((l) => (
             <li key={l.href}>
-              <a
-                href={l.href}
-                className="text-sm font-medium transition-colors"
-                style={{ color: "#A3A3A3" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "#F5F5F5")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "#A3A3A3")}
-              >
-                {l.label}
-              </a>
+              <a href={l.href} className="enlace text-sm">{l.label}</a>
             </li>
           ))}
         </ul>
 
-        {/* Desktop CTA */}
-        <Button
-          asChild
-          size="sm"
-          className="hidden md:flex bg-primary text-primary-foreground hover:bg-primary/90 font-bold uppercase tracking-wide text-xs"
-        >
-          <a href="#contacto">Contactar</a>
-        </Button>
+        <a href="#contacto" className="hidden lg:inline-flex boton boton-linea">Contactar</a>
 
-        {/* Mobile toggle */}
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2 bg-transparent border-none cursor-pointer"
-          onClick={() => setOpen(!open)}
+          className="lg:hidden p-3 -mr-3 flex flex-col gap-[7px]"
+          onClick={() => setMenu(!menu)}
           aria-label="Menú"
+          aria-expanded={menu}
         >
-          <span className="block w-5 h-0.5" style={{ background: "#A3A3A3" }} />
-          <span className="block w-5 h-0.5" style={{ background: "#A3A3A3" }} />
-          <span className="block w-5 h-0.5" style={{ background: "#A3A3A3" }} />
+          <span className={`block w-7 h-px bg-current transition-transform ${menu ? "translate-y-1 rotate-45" : ""}`} />
+          <span className={`block w-7 h-px bg-current transition-transform ${menu ? "-translate-y-1 -rotate-45" : ""}`} />
         </button>
       </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div
-          className="md:hidden border-t px-6 py-4 flex flex-col gap-1"
-          style={{
-            borderColor: "rgba(226, 179, 60, 0.15)",
-            background: "rgba(10, 10, 10, 0.97)",
-          }}
-        >
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="py-3 text-base font-medium border-b"
-              style={{
-                color: "#A3A3A3",
-                borderColor: "rgba(255,255,255,0.05)",
-              }}
-            >
+      {menu && (
+        <div className="lg:hidden marco pb-8 pt-2 flex flex-col">
+          {enlaces.map((l) => (
+            <a key={l.href} href={l.href} onClick={() => setMenu(false)} className="titular text-3xl py-3 border-b border-white/10">
               {l.label}
             </a>
           ))}
-          <a href="#contacto" onClick={() => setOpen(false)}>
-            <Button className="w-full mt-3 bg-primary text-primary-foreground font-bold">
-              Contactar ahora
-            </Button>
-          </a>
+          <a href="#contacto" onClick={() => setMenu(false)} className="boton boton-oro mt-7">Contactar</a>
         </div>
       )}
     </nav>

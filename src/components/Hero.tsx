@@ -1,81 +1,65 @@
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 
+const horaActual = () => {
+  const d = new Date();
+  return [d.getHours(), d.getMinutes()].map((n) => String(n).padStart(2, "0"));
+};
+
+// La portada usa la hora real de quien visita la web.
 const Hero = () => {
+  const [[h, m], setHora] = useState(horaActual);
+  const quieto = useReducedMotion();
+  const video = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const id = setInterval(() => setHora(horaActual()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (!quieto) video.current?.play().catch(() => undefined);
+  }, [quieto]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center grid-pattern overflow-hidden">
-      {/* Glow orbs */}
-      <div className="absolute top-1/4 -left-32 w-[500px] h-[500px] rounded-full blur-[150px] pointer-events-none" style={{ background: "rgba(226, 179, 60, 0.07)" }} />
-      <div className="absolute bottom-1/4 -right-32 w-[400px] h-[400px] rounded-full blur-[130px] pointer-events-none" style={{ background: "rgba(226, 179, 60, 0.05)" }} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-[180px] pointer-events-none" style={{ background: "rgba(226, 179, 60, 0.04)" }} />
+    <header className="portada">
+      <video
+        ref={video}
+        className="portada-video"
+        src={quieto ? undefined : "/video/portada.mp4"}
+        poster="/video/portada.jpg"
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      />
+      <div className="portada-velo" />
 
-      <div className="container mx-auto px-4 text-center relative z-10 pt-20">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full text-xs font-medium uppercase tracking-widest"
-          style={{
-            background: "rgba(226, 179, 60, 0.1)",
-            border: "1px solid rgba(226, 179, 60, 0.3)",
-            color: "#E2B33C",
-          }}
-        >
-          <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-          Agencia de IA
-        </motion.div>
+      <div className="marco relative z-10 w-full pt-32 pb-14 md:pb-16">
+        <h1 className="titular">
+          <span className="entra block text-[clamp(1.6rem,3.4vw,3rem)] mb-1" style={{ animationDelay: "0.1s" }}>
+            {h === "01" ? "Es la" : "Son las"}
+          </span>
+          <span className="entra reloj" style={{ animationDelay: "0.25s" }}>
+            {h}<i className="dos-puntos">:</i>{m}
+          </span>
+          <span className="entra block text-[clamp(2.1rem,5.4vw,5rem)] leading-[1.04] mt-4 md:mt-6" style={{ animationDelay: "0.5s" }}>
+            ¿Quién atiende <em className="oro">tu negocio?</em>
+          </span>
+        </h1>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-[800] leading-[1.1] mb-6 max-w-5xl mx-auto"
-          style={{ letterSpacing: "-0.02em", color: "#F5F5F5" }}
-        >
-          Implementamos IA en tu negocio para que{" "}
-          <span className="gradient-text">vendas más, trabajes menos.</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.3 }}
-          className="text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed"
-          style={{ color: "#A3A3A3" }}
-        >
-          Somos una agencia especializada en inteligencia artificial y marketing digital.
-          Automatizamos tus procesos de captación y ventas para que tu empresa escale sin contratar más personal.
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="flex flex-col items-center gap-4"
-        >
-          {/* Primary CTA — único botón dominante */}
-          <Button
-            asChild
-            size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold uppercase tracking-wide text-sm px-10 rounded-md gap-2 hover:shadow-[0_0_30px_rgba(226,179,60,0.4)] transition-all"
-          >
-            <a href="#contacto">Agenda tu diagnóstico gratis →</a>
-          </Button>
-
-          {/* Secundario: link de texto, sin competir con el CTA */}
-          <a
-            href="#servicios"
-            className="text-sm transition-colors"
-            style={{ color: "#8A8A8A", textDecoration: "underline", textUnderlineOffset: "4px" }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "#A3A3A3")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "#8A8A8A")}
-          >
-            Ver qué hacemos
-          </a>
-        </motion.div>
+        <div className="entra mt-8 md:mt-10 md:flex items-end justify-between gap-12" style={{ animationDelay: "0.75s" }}>
+          <p className="text-lg md:text-xl leading-relaxed max-w-xl text-white/80">
+            Creamos agentes de IA que responden mensajes, cogen el teléfono y agendan citas
+            a cualquier hora. Tú te quedas con lo que solo tú puedes hacer: cerrar.
+          </p>
+          <div className="mt-8 md:mt-0 flex flex-wrap items-center gap-x-7 gap-y-4 shrink-0">
+            <a href="#contacto" className="boton boton-oro">Pide tu diagnóstico gratis</a>
+            <a href="#noche" className="enlace enlace-raya">Ver cómo funciona</a>
+          </div>
+        </div>
       </div>
-    </section>
+    </header>
   );
 };
 

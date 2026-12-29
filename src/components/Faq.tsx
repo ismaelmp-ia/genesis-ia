@@ -1,71 +1,29 @@
-import { motion } from "framer-motion";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import Reveal from "./Reveal";
 
 const faqs = [
-  {
-    q: "¿Necesito conocimientos técnicos para usar lo que implementan?",
-    a: "No. Nosotros nos encargamos de todo. Tú solo usas los resultados.",
-  },
-  {
-    q: "¿Cuánto tiempo tarda la implementación?",
-    a: "Entre 7 y 15 días dependiendo de la complejidad. Siempre con acompañamiento nuestro.",
-  },
-  {
-    q: "¿Funciona para cualquier tipo de negocio?",
-    a: "Sí. Trabajamos con e-commerce, servicios, inmobiliarias, salud, educación y más.",
-  },
-  {
-    q: "¿Qué pasa si no me funcionan los resultados?",
-    a: "Trabajamos con garantía de satisfacción. Si no ves mejoras en 30 días, revisamos el sistema sin costo.",
-  },
-  {
-    q: "¿Tienen planes o cobran por proyecto?",
-    a: "Ambas opciones. Podemos trabajar por proyecto único o con una suscripción mensual de mantenimiento y optimización.",
-  },
+  ["¿Necesito conocimientos técnicos?", "No. Lo montamos y lo conectamos a tus canales. Tú solo lo usas."],
+  ["¿Cuánto tarda en estar listo?", "En principio, dos semanas desde que arranca el proyecto."],
+  ["¿Funciona para mi negocio?", "Si recibes consultas por mensaje o por teléfono, lo más probable es que sí. En el diagnóstico lo miramos con tu caso concreto y, si no te conviene, te lo decimos."],
+  ["¿Y si el agente no sabe algo?", "Se prepara con la información que tú nos das. Lo que necesita a una persona te lo deja anotado para que respondas tú."],
+  ["¿Cómo se paga?", "Hay una instalación, que se paga en dos mitades, y una cuota mensual de mantenimiento. Aceptamos tarjeta, transferencia, Bizum y criptomonedas."],
 ];
 
 const Faq = () => (
-  <section id="faq" className="py-24 px-4">
-    <div className="container mx-auto max-w-3xl">
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="text-3xl md:text-4xl font-bold text-center mb-16"
-      >
-        Preguntas frecuentes
-      </motion.h2>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-      >
-        <Accordion type="single" collapsible className="space-y-3">
-          {faqs.map((f, i) => (
-            <AccordionItem
-              key={i}
-              value={`faq-${i}`}
-              className="glass-card rounded-xl px-6 border-none"
-            >
-              <AccordionTrigger
-                className="text-left font-medium hover:no-underline py-5"
-                style={{ color: "#F5F5F5" }}
-              >
-                {f.q}
-              </AccordionTrigger>
-              <AccordionContent className="pb-5" style={{ color: "#A3A3A3" }}>
-                {f.a}
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
-      </motion.div>
-    </div>
+  <section id="faq" className="marco py-24 md:py-36 grid lg:grid-cols-12 gap-12 lg:gap-8">
+    <Reveal className="lg:col-span-5">
+      <h2 className="titular titulo">Antes de que preguntes</h2>
+    </Reveal>
+    <Accordion type="single" collapsible className="lg:col-span-7">
+      {faqs.map(([q, a], i) => (
+        <AccordionItem key={q} value={`faq-${i}`} className="border-white/15">
+          <AccordionTrigger className="titular text-left text-xl md:text-2xl py-6 hover:no-underline hover:text-primary">
+            {q}
+          </AccordionTrigger>
+          <AccordionContent className="text-lg leading-relaxed text-white/70 pb-7 max-w-xl">{a}</AccordionContent>
+        </AccordionItem>
+      ))}
+    </Accordion>
   </section>
 );
 

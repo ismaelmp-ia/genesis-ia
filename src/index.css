@@ -2,7 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@font-face { font-family: "Inter"; src: url("./assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair"; src: url("./assets/fonts/playfair.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair"; src: url("./assets/fonts/playfair-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
 
 @layer base {
   :root {
@@ -60,47 +62,76 @@
     background-color: #0A0A0A;
     color: #F5F5F5;
     font-family: 'Inter', system-ui, sans-serif;
-    font-feature-settings: "ss01", "cv01";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 }
 
-@layer utilities {
-  .gradient-text {
-    background: linear-gradient(135deg, #E2B33C, #F0D080);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+@layer components {
+  .marco { @apply mx-auto w-full max-w-[1320px] px-5 md:px-10; }
 
-  .glass-card {
-    background: rgba(20, 20, 20, 0.7);
-    border: 1px solid rgba(226, 179, 60, 0.2);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
+  .titular { font-family: "Playfair", Georgia, serif; font-weight: 500; letter-spacing: -0.015em; font-variant-numeric: lining-nums; text-wrap: balance; }
+  .titulo { font-size: clamp(2.5rem, 6vw, 5.25rem); line-height: 1.04; }
+  .oro { color: #E2B33C; }
 
-  .glass-card-hover:hover {
-    border-color: rgba(226, 179, 60, 0.6);
-    box-shadow: 0 0 30px rgba(226, 179, 60, 0.15);
-  }
+  .boton { @apply inline-flex items-center justify-center px-7 min-h-[52px] font-semibold transition-colors duration-200; }
+  .boton-oro { background: #E2B33C; color: #0A0A0A; }
+  .boton-oro:hover { background: #F5F5F5; }
+  .boton-linea { @apply px-5 min-h-[44px] text-sm; border: 1px solid rgba(226, 179, 60, 0.6); color: #E2B33C; }
+  .boton-linea:hover { background: #E2B33C; color: #0A0A0A; }
+  .enlace { @apply transition-colors duration-200; color: rgba(255, 255, 255, 0.8); }
+  .enlace:hover { color: #E2B33C; }
+  .enlace-raya { @apply underline underline-offset-8 decoration-1 py-3; text-decoration-color: rgba(226, 179, 60, 0.7); }
+  :where(a, button):focus-visible { outline: 2px solid #E2B33C; outline-offset: 4px; }
 
-  .section-divider {
-    height: 1px;
-    background: radial-gradient(ellipse at center, rgba(226, 179, 60, 0.5) 0%, transparent 70%);
-  }
+  .nav { @apply fixed inset-x-0 top-0 z-50 transition-colors duration-300; border-bottom: 1px solid transparent; }
+  .nav-solida { background: rgba(10, 10, 10, 0.96); border-color: rgba(255, 255, 255, 0.1); }
 
-  .grid-pattern {
-    background-image:
-      linear-gradient(rgba(226, 179, 60, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(226, 179, 60, 0.06) 1px, transparent 1px);
-    background-size: 60px 60px;
-  }
+  /* Portada: la hora del visitante sobre la casa al anochecer */
+  .portada { @apply relative flex items-end overflow-hidden; min-height: 100svh; }
+  .portada-video { @apply absolute inset-0 w-full h-full object-cover; object-position: 55% 50%; }
+  .portada-velo { @apply absolute inset-0; background: linear-gradient(to top, #0A0A0A 4%, rgba(10, 10, 10, 0.72) 45%, rgba(10, 10, 10, 0.42) 100%); }
+  .reloj { @apply block; font-size: clamp(6.8rem, 25vw, 23rem); line-height: 0.78; letter-spacing: -0.045em; font-variant-numeric: lining-nums tabular-nums; margin-left: -0.03em; }
+  .dos-puntos { font-style: normal; color: #E2B33C; animation: latido 2s steps(1) infinite; }
+  .entra { opacity: 0; animation: entra 1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
 
-  .navbar-blur {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    background: rgba(10, 10, 10, 0.85);
-  }
+  /* La noche */
+  .hora-escena { font-family: "Playfair", Georgia, serif; font-variant-numeric: lining-nums; font-size: clamp(6rem, 17vw, 15rem); line-height: 0.85; letter-spacing: -0.04em; color: #E2B33C; }
+  .pantalla { @apply p-6 md:p-8; background: #161616; border-top: 1px solid #E2B33C; }
+  .mensaje { @apply w-fit max-w-[85%] px-4 py-3 leading-snug; background: #282828; }
+  .mensaje-agente { @apply ml-auto; background: #F5F5F5; color: #0A0A0A; }
+  .onda { @apply flex items-center gap-[5px] h-28 my-7; }
+  .onda span { @apply flex-1; background: #E2B33C; animation: onda 1.4s ease-in-out infinite alternate; }
+
+  /* Secciones claras */
+  .papel { background: #F5F5F5; color: #0A0A0A; }
+  .papel em { color: #8F6A10; }
+  .servicio { @apply grid lg:grid-cols-12 gap-5 lg:gap-8 py-10 md:py-14 items-baseline; border-top: 1px solid #0A0A0A; }
+  .servicio h3 { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.3s; }
+
+  /* Trabajos */
+  .pieza { @apply relative overflow-hidden bg-black; }
+  .pieza-boton { @apply absolute inset-0 w-full h-full; }
+  .pieza-boton img { @apply w-full h-full object-cover; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .pieza-boton:hover img { transform: scale(1.035); }
+  .pieza-play { @apply absolute left-0 top-0 px-6 py-4 font-semibold; background: #E2B33C; color: #0A0A0A; }
+
+  .paso { @apply grid pb-14 items-start; grid-template-columns: clamp(3.5rem, 8vw, 6rem) 1fr; }
+  .paso > span { line-height: 0.8; }
+
+  .contacto { @apply relative overflow-hidden; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+  .contacto-disco { @apply absolute max-w-none; width: min(780px, 120vw); right: -12%; top: 50%; transform: translateY(-50%); opacity: 0.55; }
+}
+
+@media (hover: hover) { .servicio:hover h3 { transform: translateX(1.25rem); color: #8F6A10; } }
+@media (max-width: 767px) { .contacto-disco { opacity: 0.22; right: -45%; } }
+
+@keyframes entra { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: none; } }
+@keyframes latido { 50% { opacity: 0.25; } }
+@keyframes onda { to { transform: scaleY(0.35); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .entra { opacity: 1; animation: none; }
+  .dos-puntos, .onda span { animation: none; }
 }
