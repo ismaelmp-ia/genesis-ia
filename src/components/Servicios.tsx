@@ -56,8 +56,8 @@ const servicios: Servicio[] = [
     texto: "Convertimos el plano de una propiedad en un recorrido en vídeo, con muebles, luz y cada habitación, para enseñarla antes de que exista.",
     para: "Si vendes sobre plano o el inmueble está vacío",
     ver: true,
-    contacto: "Pedir precio de un render",
-    ofertas: [{ precios: [["A consultar", ""]], pago: "Depende de la propiedad. Te damos el precio y la forma de pago antes de empezar." }],
+    contacto: "Quiero un render 3D",
+    ofertas: [{ precios: [["1.200 €", "+ IVA por vivienda, pago único"]], pago: "Incluye un vídeo de hasta 60 segundos, su versión vertical y dos rondas de cambios. Se paga la mitad al empezar y la otra mitad al entregarlo." }],
   },
 ];
 
